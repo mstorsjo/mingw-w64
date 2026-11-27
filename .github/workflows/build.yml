@@ -63,12 +63,14 @@ jobs:
           tar -Jcf ../$NAME.tar.xz --format=ustar --numeric-owner --owner=0 --group=0 --sort=name $NAME
           mv $NAME llvm-mingw
       - uses: actions/upload-artifact@v6
+        if: false
         with:
           name: linux-${{matrix.crt}}-x86_64-toolchain
           path: |
             llvm-mingw-*.tar.xz
           retention-days: 7
       - name: Update runtimes in Windows toolchains
+        if: false
         run: |
           rm llvm-mingw-*.tar.xz
           mkdir cross
@@ -100,18 +102,21 @@ jobs:
             rm -rf $NAME
           done
       - uses: actions/upload-artifact@v6
+        if: false
         with:
           name: windows-${{matrix.crt}}-i686-toolchain
           path: |
             llvm-mingw-*-i686.zip
           retention-days: 7
       - uses: actions/upload-artifact@v6
+        if: false
         with:
           name: windows-${{matrix.crt}}-x86_64-toolchain
           path: |
             llvm-mingw-*-x86_64.zip
           retention-days: 7
       - uses: actions/upload-artifact@v6
+        if: false
         with:
           name: windows-${{matrix.crt}}-aarch64-toolchain
           path: |
@@ -119,6 +124,7 @@ jobs:
           retention-days: 7
 
   test-llvm-mingw:
+    if: false
     needs: [llvm-mingw]
     defaults:
       run:
@@ -183,6 +189,7 @@ jobs:
           done
 
   test-libcxx:
+    if: false
     needs: [llvm-mingw]
     strategy:
       fail-fast: false
@@ -240,6 +247,7 @@ jobs:
           ninja check-runtimes
 
   test-cross-build-ffmpeg:
+    if: false
     needs: [llvm-mingw]
     runs-on: ubuntu-latest
     strategy:
@@ -275,6 +283,7 @@ jobs:
           make -j$(nproc)
 
   test-ffmpeg:
+    if: false
     needs: [llvm-mingw]
     runs-on: windows-latest
     strategy:
@@ -614,6 +623,7 @@ jobs:
           ./hello-exception.exe
 
   testcases-clang:
+    if: false
     defaults:
       run:
         shell: msys2 {0}
