@@ -39,7 +39,7 @@ jobs:
           if [ "$src_crt" = "ucrtbase" ]; then
               src_crt=ucrt
           fi
-          curl -LO https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-$src_crt-$DISTRO.tar.xz
+          curl -LO https://martin.st/temp/nightly-test/llvm-mingw-nightly-$src_crt-$DISTRO.tar.xz
           tar -Jxf llvm-mingw-*.tar.xz
           rm llvm-mingw-*.tar.xz
           mkdir install
@@ -74,7 +74,7 @@ jobs:
             if [ "$src_crt" = "ucrtbase" ]; then
                 src_crt=ucrt
             fi
-            curl -LO https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-$src_crt-$arch.zip
+            curl -LO https://martin.st/temp/nightly-test/llvm-mingw-nightly-$src_crt-$arch.zip
             unzip -q llvm-mingw-*.zip
             rm llvm-mingw-*.zip
             mv llvm-mingw-* llvm-mingw
@@ -248,7 +248,7 @@ jobs:
       - name: Checkout llvm-project
         run: |
           git config --global core.autocrlf false
-          bash -c "CHECKOUT_ONLY=1 ./build-llvm.sh"
+          bash -c "CHECKOUT_ONLY=1 LLVM_VERSION=61dc3252677c801eaad10934210df109700da7c6 ./build-llvm.sh"
       - name: Build test executables
         run: |
           cd llvm-project
