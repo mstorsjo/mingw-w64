@@ -5,9 +5,13 @@
  */
 
 #include <process.h>
+#include <internal.h>
 
-const _tls_callback_type __dyn_tls_dtor_callback __attribute__((common)); /* tentative */
-const _tls_callback_type __mingw_cxa_atexit_callback_ptr __attribute__((common)); /* tentative */
+extern const _tls_callback_type __dyn_tls_dtor_callback;
+__MINGW_TENTATIVE_DEF(__dyn_tls_dtor_callback);
+
+extern const _tls_callback_type __mingw_cxa_atexit_callback_ptr;
+__MINGW_TENTATIVE_DEF(__mingw_cxa_atexit_callback_ptr);
 
 #if defined(__i386__)
 /* We need to make sure that we align the stack to 16 bytes for the sake of SSE */

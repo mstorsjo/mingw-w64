@@ -5,8 +5,10 @@
  */
 
 #include <math.h>
+#include <internal.h>
 
-int (__cdecl *__mingw_usermatherr)(struct _exception *) __attribute__((common)); /* tentative */
+extern int (__cdecl *__mingw_usermatherr)(struct _exception *);
+__MINGW_TENTATIVE_DEF(__mingw_usermatherr);
 
 int __cdecl __mingw_raise_matherr_ret (int typ, const char *name, double a1, double a2, double *rslt)
 {

@@ -29,15 +29,19 @@ extern _PVFV __xp_z[];
 
 
 /* TLS initialization hook.  */
-const PIMAGE_TLS_CALLBACK __dyn_tls_init_callback __attribute__((common)); /* tentative */
+extern const PIMAGE_TLS_CALLBACK __dyn_tls_init_callback;
+__MINGW_TENTATIVE_DEF(__dyn_tls_init_callback);
 
-void (WINAPI *const __w64_mingwthr_callback_ptr)(HANDLE,DWORD,LPVOID) __attribute__((common)); /* tentative */
+extern void (WINAPI *const __w64_mingwthr_callback_ptr)(HANDLE,DWORD,LPVOID);
+__MINGW_TENTATIVE_DEF(__w64_mingwthr_callback_ptr);
 const int __w64_mingwthr_callback_caller_provider = 1; /* crtdll.c calls __w64_mingwthr_callback_ptr */
 
-WINBOOL (WINAPI *const __mingw_cxa_tls_callback_ptr)(HANDLE,DWORD,LPVOID) __attribute__((common)); /* tentative */
+extern WINBOOL (WINAPI *const __mingw_cxa_tls_callback_ptr)(HANDLE,DWORD,LPVOID);
+__MINGW_TENTATIVE_DEF(__mingw_cxa_tls_callback_ptr);
 const int __mingw_cxa_tls_callback_caller_provider = 1; /* crtdll.c calls __mingw_cxa_tls_callback_ptr */
 
-int (__cdecl *const __mingw_dll_atexit_table_func_ptr)(int) __attribute__((common)); /* tentative */
+extern int (__cdecl *const __mingw_dll_atexit_table_func_ptr)(int);
+__MINGW_TENTATIVE_DEF(__mingw_dll_atexit_table_func_ptr);
 
 static int __proc_attached = 0;
 

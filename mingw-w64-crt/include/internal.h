@@ -210,6 +210,17 @@ static inline unsigned int __mingw_statusfp(void)
 #define PRAGMA_DIAGNOSTIC_IGNORED_ATTRIBUTE_ALIAS_END
 #endif
 
+/* This macro is used for adding a tentative definition for an existing extern variable.
+ * GCC with -fno-semantic-interposition -O2 will ignore attribute common if symbol is const.
+ * See https://gcc.gnu.org/bugzilla/show_bug.cgi?id=129336
+ * Adding asm redirection for GCC builds will workaround this bug.
+ */
+#ifndef __clang__
+#define __MINGW_TENTATIVE_DEF(var) __typeof__(var) __MINGW64_PASTE(var, _tentative) __MINGW_ASM_CALL(var) __attribute__((__common__))
+#else
+#define __MINGW_TENTATIVE_DEF(var) __typeof__(var) var __attribute__((__common__))
+#endif
+
 #ifdef __cplusplus
 }
 #endif

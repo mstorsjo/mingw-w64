@@ -5,8 +5,11 @@
  */
 
 #include <stdlib.h>
+#include <internal.h>
 
-void (__cdecl *__mingw_prepare_thread_local_exe_atexit_callback_ptr)(void) __attribute__((common)); /* tentative */
+extern void (__cdecl *__mingw_prepare_thread_local_exe_atexit_callback_ptr)(void);
+__MINGW_TENTATIVE_DEF(__mingw_prepare_thread_local_exe_atexit_callback_ptr);
+
 extern void (__cdecl *__MINGW_IMP_SYMBOL(__msvcrt_exit))(int code) __MINGW_ATTRIB_NORETURN;
 
 __MINGW_ATTRIB_NORETURN void __cdecl exit(int code)
