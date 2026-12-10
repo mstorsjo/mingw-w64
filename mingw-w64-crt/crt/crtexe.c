@@ -52,12 +52,12 @@ extern _PVFV __xp_a[];
 extern _PVFV __xp_z[];
 
 
-TENTATIVE_DECL int __defaultmatherr;
+const int __defaultmatherr __attribute__((common)); /* tentative */
 
 /* TLS initialization hook.  */
-TENTATIVE_DECL PIMAGE_TLS_CALLBACK __dyn_tls_init_callback;
+const PIMAGE_TLS_CALLBACK __dyn_tls_init_callback __attribute__((common)); /* tentative */
 
-TENTATIVE_DECL _PVFV __mingw_register_thread_local_exe_atexit_callback_ptr;
+void (__cdecl *const __mingw_register_thread_local_exe_atexit_callback_ptr)(void) __attribute__((common)); /* tentative */
 
 static _crt_app_type app_type = _crt_unknown_app;
 

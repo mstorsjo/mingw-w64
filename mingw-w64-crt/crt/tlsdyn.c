@@ -12,7 +12,6 @@
 #include <windows.h>
 #include <sect_attribs.h>
 #include <corecrt_startup.h>
-#include <internal.h>
 
 static _CRTALLOC(".CRT$XDA") const _PVFV __xd_a = 0;
 static _CRTALLOC(".CRT$XDZ") const _PVFV __xd_z = 0;
@@ -40,7 +39,7 @@ __dyn_tls_init (HANDLE hDllHandle __attribute__((unused)), DWORD dwReason, LPVOI
     }
 }
 
-TENTATIVE_DEF PIMAGE_TLS_CALLBACK __dyn_tls_init_callback = __dyn_tls_init;
+const PIMAGE_TLS_CALLBACK __dyn_tls_init_callback = __dyn_tls_init;
 static _CRTALLOC(".CRT$XLC") const PIMAGE_TLS_CALLBACK __xl_c = __dyn_tls_init;
 
 /* Force tlssup.c (_tls_used symbol for .tls linker section) to be linked.  */

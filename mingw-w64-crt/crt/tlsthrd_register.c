@@ -9,10 +9,9 @@
 #endif
 #include <windows.h>
 #include <sect_attribs.h>
-#include <internal.h>
 
 const int __w64_mingwthr_callback_caller_provider = 1;
-extern TENTATIVE_DEF PIMAGE_TLS_CALLBACK __w64_mingwthr_callback_ptr;
+extern void (WINAPI *const __w64_mingwthr_callback_ptr)(HANDLE,DWORD,LPVOID);
 static void WINAPI tls_callback(HANDLE handle, DWORD reason, LPVOID reserved) { __w64_mingwthr_callback_ptr(handle, reason, reserved); }
 static _CRTALLOC(".CRT$XLD") const PIMAGE_TLS_CALLBACK tls_callback_ptr = tls_callback;
 
