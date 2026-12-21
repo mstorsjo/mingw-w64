@@ -221,6 +221,17 @@ static inline unsigned int __mingw_statusfp(void)
 #define __MINGW_TENTATIVE_DEF(var) __typeof__(var) var __attribute__((__common__))
 #endif
 
+#if (defined(__GNUC__) && __GNUC__ >= 8)
+#define PRAGMA_DIAGNOSTIC_IGNORED_MISSING_ATTRIBUTES_BEGIN  \
+    _Pragma("GCC diagnostic push")                          \
+    _Pragma("GCC diagnostic ignored \"-Wmissing-attributes\"")
+#define PRAGMA_DIAGNOSTIC_IGNORED_MISSING_ATTRIBUTES_END    \
+    _Pragma("GCC diagnostic pop")
+#else
+#define PRAGMA_DIAGNOSTIC_IGNORED_MISSING_ATTRIBUTES_BEGIN
+#define PRAGMA_DIAGNOSTIC_IGNORED_MISSING_ATTRIBUTES_END
+#endif
+
 #ifdef __cplusplus
 }
 #endif

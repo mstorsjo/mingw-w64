@@ -129,22 +129,31 @@ last_atexit_handler (void)
   fflush (NULL);
 }
 
-static __declspec(noinline) __MINGW_ATTRIB_NORETURN void __tmainCRTStartup (void);
+static __declspec(noinline) __MINGW_ATTRIB_NORETURN int __tmainCRTStartup (void);
 
-__MINGW_ATTRIB_NORETURN int WinMainCRTStartup (void);
+/* Define alias for __tmainCRTStartup function without noreturn attribute
+ * so caller of it can benefit from tail call and stack optimizations.
+ * gcc intentionally turns off sibling calling optimizations for noreturn:
+ * https://gcc.gnu.org/bugzilla/show_bug.cgi?id=10837
+ */
+PRAGMA_DIAGNOSTIC_IGNORED_MISSING_ATTRIBUTES_BEGIN
+static int call__tmainCRTStartup(void) __attribute__((alias("__tmainCRTStartup")));
+PRAGMA_DIAGNOSTIC_IGNORED_MISSING_ATTRIBUTES_END
+
+int WinMainCRTStartup (void);
 __attribute__((used)) /* required due to GNU LD bug: https://sourceware.org/bugzilla/show_bug.cgi?id=30300 */
-__MINGW_ATTRIB_NORETURN int WinMainCRTStartup (void)
+int WinMainCRTStartup (void)
 {
   app_type = _crt_gui_app;
-  __tmainCRTStartup ();
+  __MINGW_MUSTTAIL return call__tmainCRTStartup ();
 }
 
-__MINGW_ATTRIB_NORETURN int mainCRTStartup (void);
+int mainCRTStartup (void);
 __attribute__((used)) /* required due to GNU LD bug: https://sourceware.org/bugzilla/show_bug.cgi?id=30300 */
-__MINGW_ATTRIB_NORETURN int mainCRTStartup (void)
+int mainCRTStartup (void)
 {
   app_type = _crt_console_app;
-  __tmainCRTStartup ();
+  __MINGW_MUSTTAIL return call__tmainCRTStartup ();
 }
 
 static
@@ -153,7 +162,7 @@ static
    opts in main or in functions called from main.  */
 __attribute__((force_align_arg_pointer))
 #endif
-__declspec(noinline) __MINGW_ATTRIB_NORETURN void
+__declspec(noinline) __MINGW_ATTRIB_NORETURN int
 __tmainCRTStartup (void)
 {
     /* Registration of SEH error handler __mingw_SEH_signal_dispatcher used for
