@@ -176,6 +176,9 @@ __tmainCRTStartup (void)
     _startupinfo startinfo;
     int ret = 0;
 
+	/* Resolve all PE runtime pseudo relocations as a first thing. */
+	_pei386_runtime_relocator ();
+
 	/* Before the UCRT stderr could be opened in full buffering
 	 * mode, for example when output goes to a pipe.
 	 *
@@ -192,7 +195,6 @@ __tmainCRTStartup (void)
 	if (atexit (last_atexit_handler) != 0)
 	  _amsg_exit (24); /* _RT_ONEXIT */
 
-	_pei386_runtime_relocator ();
 	_set_invalid_parameter_handler (__mingw_invalidParameterHandler);
 	_fpreset ();
 
