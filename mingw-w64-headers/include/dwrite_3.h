@@ -2471,7 +2471,7 @@ IDWriteFontFamily2 : public IDWriteFontFamily1
     virtual HRESULT STDMETHODCALLTYPE GetFontSet(
         IDWriteFontSet1 **fontset) = 0;
 
-    using IDWriteFontList::GetFont;
+    using IDWriteFontFamily1::GetFont;
     using IDWriteFontFamily::GetMatchingFonts;
 };
 #ifdef __CRT_UUID_DECL

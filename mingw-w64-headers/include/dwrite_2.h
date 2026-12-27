@@ -2391,7 +2391,7 @@ IDWriteFontFace2 : public IDWriteFontFace1
         DWRITE_RENDERING_MODE *renderingmode,
         DWRITE_GRID_FIT_MODE *gridfitmode) = 0;
 
-    using IDWriteFontFace::GetMetrics;
+    using IDWriteFontFace1::GetMetrics;
     using IDWriteFontFace::GetRecommendedRenderingMode;
     using IDWriteFontFace::GetGdiCompatibleMetrics;
     using IDWriteFontFace1::GetRecommendedRenderingMode;
