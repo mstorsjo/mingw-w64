@@ -1048,19 +1048,39 @@ static void write_cpp_method( FILE *header, const type_t *iface, const var_t *fu
     fprintf( header, "\n" );
 }
 
-static void write_cpp_using( FILE *header, const type_t *iface, const type_t *child )
+static const type_t *get_interface_overloading( const type_t *iface, const char *method )
 {
     const statement_t *stmt;
 
-    if (type_iface_get_inherit( iface )) write_cpp_using( header, type_iface_get_inherit( iface ), child );
+    while ((iface = type_iface_get_inherit( iface )))
+    {
+        STATEMENTS_FOR_EACH_FUNC( stmt, type_iface_get_stmts( iface ) )
+        {
+            const var_t *func = stmt->u.var;
+            if (is_callas( func->attrs )) continue;
+            /* assuming any method with matching name is an overload, not an override */
+            if (!strcmp( method, get_name( func ) )) return iface;
+        }
+    }
+    return NULL;
+}
+
+static void write_cpp_using( FILE *header, const type_t *iface )
+{
+    const statement_t *stmt;
 
     STATEMENTS_FOR_EACH_FUNC( stmt, type_iface_get_stmts( iface ) )
     {
         const var_t *func = stmt->u.var;
+        const type_t *parent;
+        const char *name;
+
         if (is_callas( func->attrs )) continue;
         if (func->overload) continue;
-        if (!get_method_override_prefix( iface, child, func )) continue;
-        fprintf( header, "    using %s::%s;\n", iface->name, get_name( func ) );
+        name = xstrdup( get_name( func ) );
+        parent = get_interface_overloading( iface, name );
+        if (parent) fprintf( header, "    using %s::%s;\n", parent->name, name );
+        free((void *)name);
     }
 }
 
@@ -1102,7 +1122,7 @@ static void write_cpp_methods( FILE *header, const type_t *iface )
         }
     }
 
-    if (type_iface_get_inherit( iface )) write_cpp_using( header, type_iface_get_inherit( iface ), iface );
+    write_cpp_using( header, iface );
 }
 
 static void write_inline_wrappers(FILE *header, const type_t *iface, const type_t *child, const char *name)
