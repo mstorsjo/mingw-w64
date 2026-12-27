@@ -373,6 +373,70 @@ jobs:
               -DCMAKE_INSTALL_PREFIX=$HOME/fex
           ninja
 
+  test-cross-build-qt:
+    needs: [llvm-mingw]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        arch:
+          - x86_64
+          - aarch64
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: linux-ucrt-x86_64-toolchain
+      - name: Unpack cross toolchain
+        run: |
+          tar -Jxf llvm-mingw-*.tar.xz
+          rm llvm-mingw-*.tar.xz
+          sudo mv llvm-mingw* /opt/llvm-mingw
+          echo /opt/llvm-mingw/bin >> $GITHUB_PATH
+      - name: Checkout qtbase
+        uses: actions/checkout@v6
+        with:
+          repository: qt/qtbase
+          ref: v6.12.1
+          path: qtbase
+      - name: Build native host tools
+        run: |
+          mkdir build-native
+          cd build-native
+          cmake .. \
+              -G Ninja \
+              -DCMAKE_BUILD_TYPE=Release \
+              -DCMAKE_INSTALL_PREFIX=$(pwd) \
+              -DQT_BUILD_EXAMPLES=OFF \
+              -DQT_BUILD_TESTS=OFF \
+              -DINPUT_opengl=no \
+              ../qtbase
+          ninja host_tools
+      - name: Cross build
+        run: |
+          mkdir build
+          cd build
+          cmake .. \
+              -G Ninja \
+              -DCMAKE_BUILD_TYPE=Release \
+              -DCMAKE_INSTALL_PREFIX=$(pwd) \
+              -DCMAKE_CROSSCOMPILING=TRUE \
+              -DCMAKE_SYSTEM_NAME=Windows \
+              -DCMAKE_C_COMPILER=${{matrix.arch}}-w64-mingw32-clang \
+              -DCMAKE_CXX_COMPILER=${{matrix.arch}}-w64-mingw32-clang++ \
+              -DCMAKE_RC_COMPILER=${{matrix.arch}}-w64-mingw32-windres \
+              -DQT_QMAKE_TARGET_MKSPEC=win32-clang-g++ \
+              -DQT_HOST_PATH=$(pwd)/../build-native \
+              -DQT_BUILD_EXAMPLES=OFF \
+              -DQT_BUILD_TESTS=OFF \
+              -DCMAKE_FIND_ROOT_PATH=$prefix/${{matrix.arch}}-w64-mingw32 \
+              -DCMAKE_FIND_ROOT_PATH_MODE_PROGRAM=NEVER \
+              -DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY \
+              -DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=ONLY \
+              -DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=ONLY \
+               ${{startsWith(matrix.arch, 'a') && '-DINPUT_opengl=no' || ''}} \
+              ../qtbase
+          ninja
+
   gcc:
     runs-on: ubuntu-latest
     strategy:
