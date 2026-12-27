@@ -325,6 +325,51 @@ jobs:
           make fate-rsync
           make -j$(nproc) fate
 
+  test-cross-build-fex:
+    needs: [llvm-mingw]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        arch:
+          - aarch64
+          - arm64ec
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: linux-ucrt-x86_64-toolchain
+      - name: Unpack cross toolchain
+        run: |
+          tar -Jxf llvm-mingw-*.tar.xz
+          rm llvm-mingw-*.tar.xz
+          sudo mv llvm-mingw* /opt/llvm-mingw
+          echo /opt/llvm-mingw/bin >> $GITHUB_PATH
+      - name: Checkout FEX
+        uses: actions/checkout@v6
+        with:
+          repository: FEX-Emu/FEX
+          ref: 7a1cbc1257ac92980b51d440840c9d8eaf8575c3
+          path: FEX
+          submodules: recursive
+      - name: Build FEX
+        run: |
+          cd FEX
+          mkdir build
+          cd build
+          cmake .. \
+              -G Ninja \
+              -DCMAKE_BUILD_TYPE=Release \
+              -DCMAKE_TOOLCHAIN_FILE=../Data/CMake/toolchain_mingw.cmake \
+              -DENABLE_LTO=False \
+              -DMINGW_TRIPLE=${{matrix.arch}}-w64-mingw32 \
+              -DCMAKE_SYSTEM_PROCESSOR=${{matrix.arch}} \
+              -DFMT_MODULE=FALSE \
+              -DBUILD_TESTING=False \
+              -DTUNE_CPU=none \
+              -DENABLE_JEMALLOC_GLIBC_ALLOC=False \
+              -DCMAKE_INSTALL_PREFIX=$HOME/fex
+          ninja
+
   gcc:
     runs-on: ubuntu-latest
     strategy:
