@@ -897,15 +897,6 @@ IDWriteTextLayout2 : public IDWriteTextLayout1
     virtual HRESULT STDMETHODCALLTYPE GetFontFallback(
         IDWriteFontFallback **fallback) = 0;
 
-    using IDWriteTextFormat::GetFontCollection;
-    using IDWriteTextFormat::GetFontFamilyNameLength;
-    using IDWriteTextFormat::GetFontFamilyName;
-    using IDWriteTextFormat::GetFontWeight;
-    using IDWriteTextFormat::GetFontStyle;
-    using IDWriteTextFormat::GetFontStretch;
-    using IDWriteTextFormat::GetFontSize;
-    using IDWriteTextFormat::GetLocaleNameLength;
-    using IDWriteTextFormat::GetLocaleName;
     using IDWriteTextLayout::GetMetrics;
 };
 #ifdef __CRT_UUID_DECL
@@ -2165,7 +2156,6 @@ IDWriteFont2 : public IDWriteFont1
     virtual WINBOOL STDMETHODCALLTYPE IsColorFont(
         ) = 0;
 
-    using IDWriteFont::GetMetrics;
 };
 #ifdef __CRT_UUID_DECL
 __CRT_UUID_DECL(IDWriteFont2, 0x29748ed6, 0x8c9c, 0x4a6a, 0xbe,0x0b, 0xd9,0x12,0xe8,0x53,0x89,0x44)
@@ -2391,9 +2381,6 @@ IDWriteFontFace2 : public IDWriteFontFace1
         DWRITE_RENDERING_MODE *renderingmode,
         DWRITE_GRID_FIT_MODE *gridfitmode) = 0;
 
-    using IDWriteFontFace::GetMetrics;
-    using IDWriteFontFace::GetRecommendedRenderingMode;
-    using IDWriteFontFace::GetGdiCompatibleMetrics;
     using IDWriteFontFace1::GetRecommendedRenderingMode;
 };
 #ifdef __CRT_UUID_DECL
@@ -3030,9 +3017,8 @@ IDWriteFactory2 : public IDWriteFactory1
         FLOAT originY,
         IDWriteGlyphRunAnalysis **analysis) = 0;
 
-    using IDWriteFactory::CreateCustomRenderingParams;
-    using IDWriteFactory::CreateGlyphRunAnalysis;
     using IDWriteFactory1::CreateCustomRenderingParams;
+    using IDWriteFactory::CreateGlyphRunAnalysis;
 };
 #ifdef __CRT_UUID_DECL
 __CRT_UUID_DECL(IDWriteFactory2, 0x0439fc60, 0xca44, 0x4994, 0x8d,0xee, 0x3a,0x9a,0xf7,0xb7,0x32,0xec)

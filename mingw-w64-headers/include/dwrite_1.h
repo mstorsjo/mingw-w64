@@ -993,8 +993,8 @@ IDWriteFontFace1 : public IDWriteFontFace
         ) = 0;
 
     using IDWriteFontFace::GetMetrics;
-    using IDWriteFontFace::GetRecommendedRenderingMode;
     using IDWriteFontFace::GetGdiCompatibleMetrics;
+    using IDWriteFontFace::GetRecommendedRenderingMode;
 };
 #ifdef __CRT_UUID_DECL
 __CRT_UUID_DECL(IDWriteFontFace1, 0xa71efdb4, 0x9fdb, 0x4838, 0xad,0x90, 0xcf,0xc3,0xbe,0x8c,0x3d,0xaf)
@@ -2337,15 +2337,6 @@ IDWriteTextLayout1 : public IDWriteTextLayout
         FLOAT *minimum_advance_width,
         DWRITE_TEXT_RANGE *range = 0) = 0;
 
-    using IDWriteTextFormat::GetFontCollection;
-    using IDWriteTextFormat::GetFontFamilyNameLength;
-    using IDWriteTextFormat::GetFontFamilyName;
-    using IDWriteTextFormat::GetFontWeight;
-    using IDWriteTextFormat::GetFontStyle;
-    using IDWriteTextFormat::GetFontStretch;
-    using IDWriteTextFormat::GetFontSize;
-    using IDWriteTextFormat::GetLocaleNameLength;
-    using IDWriteTextFormat::GetLocaleName;
 };
 #ifdef __CRT_UUID_DECL
 __CRT_UUID_DECL(IDWriteTextLayout1, 0x9064d822, 0x80a7, 0x465c, 0xa9,0x86, 0xdf,0x65,0xf7,0x8b,0x8f,0xeb)

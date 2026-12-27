@@ -1740,8 +1740,8 @@ IDWriteFontSet1 : public IDWriteFontSet
     virtual DWRITE_LOCALITY STDMETHODCALLTYPE GetFontLocality(
         UINT32 index) = 0;
 
-    using IDWriteFontSet::GetFontFaceReference;
     using IDWriteFontSet::GetMatchingFonts;
+    using IDWriteFontSet::GetFontFaceReference;
 };
 #ifdef __CRT_UUID_DECL
 __CRT_UUID_DECL(IDWriteFontSet1, 0x7e9fda85, 0x6c92, 0x4053, 0xbc,0x47, 0x7a,0xe3,0x53,0x0d,0xb4,0xd3)
@@ -2056,9 +2056,8 @@ IDWriteFont3 : public IDWriteFont2
     virtual DWRITE_LOCALITY STDMETHODCALLTYPE GetLocality(
         ) = 0;
 
-    using IDWriteFont::GetMetrics;
-    using IDWriteFont::HasCharacter;
     using IDWriteFont::CreateFontFace;
+    using IDWriteFont::HasCharacter;
 };
 #ifdef __CRT_UUID_DECL
 __CRT_UUID_DECL(IDWriteFont3, 0x29748ed6, 0x8c9c, 0x4a6a, 0xbe,0x0b, 0xd9,0x12,0xe8,0x53,0x89,0x44)
@@ -2471,7 +2470,6 @@ IDWriteFontFamily2 : public IDWriteFontFamily1
     virtual HRESULT STDMETHODCALLTYPE GetFontSet(
         IDWriteFontSet1 **fontset) = 0;
 
-    using IDWriteFontList::GetFont;
     using IDWriteFontFamily::GetMatchingFonts;
 };
 #ifdef __CRT_UUID_DECL
@@ -2791,9 +2789,8 @@ IDWriteFontCollection2 : public IDWriteFontCollection1
     virtual HRESULT STDMETHODCALLTYPE GetFontSet(
         IDWriteFontSet1 **fontset) = 0;
 
-    using IDWriteFontCollection::GetFontFamily;
-    using IDWriteFontCollection1::GetFontSet;
     using IDWriteFontCollection1::GetFontFamily;
+    using IDWriteFontCollection1::GetFontSet;
 };
 #ifdef __CRT_UUID_DECL
 __CRT_UUID_DECL(IDWriteFontCollection2, 0x514039c6, 0x4617, 0x4064, 0xbf,0x8b, 0x92,0xea,0x83,0xe5,0x06,0xe0)
@@ -2956,9 +2953,6 @@ IDWriteFontCollection3 : public IDWriteFontCollection2
     virtual HANDLE STDMETHODCALLTYPE GetExpirationEvent(
         ) = 0;
 
-    using IDWriteFontCollection::GetFontFamily;
-    using IDWriteFontCollection1::GetFontSet;
-    using IDWriteFontCollection1::GetFontFamily;
 };
 #ifdef __CRT_UUID_DECL
 __CRT_UUID_DECL(IDWriteFontCollection3, 0xa4d055a6, 0xf9e3, 0x4e25, 0x93,0xb7, 0x9e,0x30,0x9f,0x3a,0xf8,0xe9)
@@ -3698,7 +3692,6 @@ IDWriteFontList2 : public IDWriteFontList1
     virtual HRESULT STDMETHODCALLTYPE GetFontSet(
         IDWriteFontSet1 **fontset) = 0;
 
-    using IDWriteFontList::GetFont;
 };
 #ifdef __CRT_UUID_DECL
 __CRT_UUID_DECL(IDWriteFontList2, 0xc0763a34, 0x77af, 0x445a, 0xb7,0x35, 0x08,0xc3,0x7b,0x0a,0x5b,0xf5)
@@ -3832,8 +3825,6 @@ IDWriteFontSet2 : public IDWriteFontSet1
     virtual HANDLE STDMETHODCALLTYPE GetExpirationEvent(
         ) = 0;
 
-    using IDWriteFontSet::GetFontFaceReference;
-    using IDWriteFontSet::GetMatchingFonts;
 };
 #ifdef __CRT_UUID_DECL
 __CRT_UUID_DECL(IDWriteFontSet2, 0xdc7ead19, 0xe54c, 0x43af, 0xb2,0xda, 0x4e,0x2b,0x79,0xba,0x3f,0x7f)
@@ -4154,8 +4145,6 @@ IDWriteFontSet3 : public IDWriteFontSet2
         WCHAR *buffer,
         UINT32 buffer_size) = 0;
 
-    using IDWriteFontSet::GetFontFaceReference;
-    using IDWriteFontSet::GetMatchingFonts;
 };
 #ifdef __CRT_UUID_DECL
 __CRT_UUID_DECL(IDWriteFontSet3, 0x7c073ef2, 0xa7f4, 0x4045, 0x8c,0x32, 0x8a,0xb8,0xae,0x64,0x0f,0x90)
@@ -4510,8 +4499,6 @@ IDWriteFontSet4 : public IDWriteFontSet3
         DWRITE_FONT_SIMULATIONS allowed_simulations,
         IDWriteFontSet4 **fonts) = 0;
 
-    using IDWriteFontSet::GetFontFaceReference;
-    using IDWriteFontSet::GetMatchingFonts;
     using IDWriteFontSet1::GetMatchingFonts;
 };
 #ifdef __CRT_UUID_DECL
@@ -4939,10 +4926,6 @@ IDWriteFontFace3 : public IDWriteFontFace2
         WINBOOL enqueue_if_not,
         WINBOOL *are_local) = 0;
 
-    using IDWriteFontFace::GetMetrics;
-    using IDWriteFontFace::GetRecommendedRenderingMode;
-    using IDWriteFontFace::GetGdiCompatibleMetrics;
-    using IDWriteFontFace1::GetRecommendedRenderingMode;
     using IDWriteFontFace2::GetRecommendedRenderingMode;
 };
 #ifdef __CRT_UUID_DECL
@@ -5851,8 +5834,6 @@ IDWriteTextFormat3 : public IDWriteTextFormat2
     virtual HRESULT STDMETHODCALLTYPE SetAutomaticFontAxes(
         DWRITE_AUTOMATIC_FONT_AXES axes) = 0;
 
-    using IDWriteTextFormat::SetLineSpacing;
-    using IDWriteTextFormat::GetLineSpacing;
 };
 #ifdef __CRT_UUID_DECL
 __CRT_UUID_DECL(IDWriteTextFormat3, 0x6d3b5641, 0xe550, 0x430d, 0xa8,0x5b, 0xb7,0xbf,0x48,0xa9,0x34,0x27)
@@ -6257,17 +6238,7 @@ IDWriteTextLayout3 : public IDWriteTextLayout2
 
     using IDWriteTextFormat::SetLineSpacing;
     using IDWriteTextFormat::GetLineSpacing;
-    using IDWriteTextFormat::GetFontCollection;
-    using IDWriteTextFormat::GetFontFamilyNameLength;
-    using IDWriteTextFormat::GetFontFamilyName;
-    using IDWriteTextFormat::GetFontWeight;
-    using IDWriteTextFormat::GetFontStyle;
-    using IDWriteTextFormat::GetFontStretch;
-    using IDWriteTextFormat::GetFontSize;
-    using IDWriteTextFormat::GetLocaleNameLength;
-    using IDWriteTextFormat::GetLocaleName;
     using IDWriteTextLayout::GetLineMetrics;
-    using IDWriteTextLayout::GetMetrics;
 };
 #ifdef __CRT_UUID_DECL
 __CRT_UUID_DECL(IDWriteTextLayout3, 0x07ddcd52, 0x020e, 0x4de8, 0xac,0x33, 0x6c,0x95,0x3d,0x83,0xf9,0x2d)
@@ -7079,19 +7050,6 @@ IDWriteTextLayout4 : public IDWriteTextLayout3
     virtual HRESULT STDMETHODCALLTYPE SetAutomaticFontAxes(
         DWRITE_AUTOMATIC_FONT_AXES axes) = 0;
 
-    using IDWriteTextFormat::SetLineSpacing;
-    using IDWriteTextFormat::GetLineSpacing;
-    using IDWriteTextFormat::GetFontCollection;
-    using IDWriteTextFormat::GetFontFamilyNameLength;
-    using IDWriteTextFormat::GetFontFamilyName;
-    using IDWriteTextFormat::GetFontWeight;
-    using IDWriteTextFormat::GetFontStyle;
-    using IDWriteTextFormat::GetFontStretch;
-    using IDWriteTextFormat::GetFontSize;
-    using IDWriteTextFormat::GetLocaleNameLength;
-    using IDWriteTextFormat::GetLocaleName;
-    using IDWriteTextLayout::GetLineMetrics;
-    using IDWriteTextLayout::GetMetrics;
 };
 #ifdef __CRT_UUID_DECL
 __CRT_UUID_DECL(IDWriteTextLayout4, 0x05a9bf42, 0x223f, 0x4441, 0xb5,0xfb, 0x82,0x63,0x68,0x5f,0x55,0xe9)
@@ -8692,12 +8650,9 @@ IDWriteFactory3 : public IDWriteFactory2
     virtual HRESULT STDMETHODCALLTYPE GetFontDownloadQueue(
         IDWriteFontDownloadQueue **queue) = 0;
 
-    using IDWriteFactory::GetSystemFontCollection;
-    using IDWriteFactory::CreateCustomRenderingParams;
-    using IDWriteFactory::CreateGlyphRunAnalysis;
-    using IDWriteFactory1::CreateCustomRenderingParams;
-    using IDWriteFactory2::CreateCustomRenderingParams;
     using IDWriteFactory2::CreateGlyphRunAnalysis;
+    using IDWriteFactory2::CreateCustomRenderingParams;
+    using IDWriteFactory::GetSystemFontCollection;
 };
 #ifdef __CRT_UUID_DECL
 __CRT_UUID_DECL(IDWriteFactory3, 0x9a1b41c3, 0xd3bb, 0x466a, 0x87,0xfc, 0xfe,0x67,0x55,0x6a,0x3b,0x65)
@@ -9216,11 +9171,6 @@ IDWriteFontFace4 : public IDWriteFontFace3
     virtual void STDMETHODCALLTYPE ReleaseGlyphImageData(
         void *context) = 0;
 
-    using IDWriteFontFace::GetMetrics;
-    using IDWriteFontFace::GetRecommendedRenderingMode;
-    using IDWriteFontFace::GetGdiCompatibleMetrics;
-    using IDWriteFontFace1::GetRecommendedRenderingMode;
-    using IDWriteFontFace2::GetRecommendedRenderingMode;
 };
 #ifdef __CRT_UUID_DECL
 __CRT_UUID_DECL(IDWriteFontFace4, 0x27f2a904, 0x4eb8, 0x441d, 0x96,0x78, 0x05,0x63,0xf5,0x3e,0x3e,0x2f)
@@ -9793,11 +9743,6 @@ IDWriteFontFace5 : public IDWriteFontFace4
     virtual WINBOOL STDMETHODCALLTYPE Equals(
         IDWriteFontFace *fontface) = 0;
 
-    using IDWriteFontFace::GetMetrics;
-    using IDWriteFontFace::GetRecommendedRenderingMode;
-    using IDWriteFontFace::GetGdiCompatibleMetrics;
-    using IDWriteFontFace1::GetRecommendedRenderingMode;
-    using IDWriteFontFace2::GetRecommendedRenderingMode;
 };
 #ifdef __CRT_UUID_DECL
 __CRT_UUID_DECL(IDWriteFontFace5, 0x98eff3a5, 0xb667, 0x479a, 0xb1,0x45, 0xe2,0xfa,0x5b,0x9f,0xdc,0x29)
@@ -10404,11 +10349,6 @@ IDWriteFontFace6 : public IDWriteFontFace5
         DWRITE_FONT_FAMILY_MODEL font_family_model,
         IDWriteLocalizedStrings **names) = 0;
 
-    using IDWriteFontFace::GetMetrics;
-    using IDWriteFontFace::GetRecommendedRenderingMode;
-    using IDWriteFontFace::GetGdiCompatibleMetrics;
-    using IDWriteFontFace1::GetRecommendedRenderingMode;
-    using IDWriteFontFace2::GetRecommendedRenderingMode;
     using IDWriteFontFace3::GetFamilyNames;
     using IDWriteFontFace3::GetFaceNames;
 };
@@ -11224,13 +11164,6 @@ IDWriteFontFace7 : public IDWriteFontFace6
         DWRITE_PAINT_FEATURE_LEVEL paint_feature_level,
         IDWritePaintReader **paint_reader) = 0;
 
-    using IDWriteFontFace::GetMetrics;
-    using IDWriteFontFace::GetRecommendedRenderingMode;
-    using IDWriteFontFace::GetGdiCompatibleMetrics;
-    using IDWriteFontFace1::GetRecommendedRenderingMode;
-    using IDWriteFontFace2::GetRecommendedRenderingMode;
-    using IDWriteFontFace3::GetFamilyNames;
-    using IDWriteFontFace3::GetFaceNames;
 };
 #ifdef __CRT_UUID_DECL
 __CRT_UUID_DECL(IDWriteFontFace7, 0x3945b85b, 0xbc95, 0x40f7, 0xb7,0x2c, 0x8b,0x73,0xbf,0xc7,0xe1,0x3b)
@@ -12020,13 +11953,7 @@ IDWriteFactory4 : public IDWriteFactory3
         D2D1_POINT_2F *origins) = 0;
 
 #endif
-    using IDWriteFactory::GetSystemFontCollection;
-    using IDWriteFactory::CreateCustomRenderingParams;
-    using IDWriteFactory::CreateGlyphRunAnalysis;
-    using IDWriteFactory1::CreateCustomRenderingParams;
     using IDWriteFactory2::TranslateColorGlyphRun;
-    using IDWriteFactory2::CreateCustomRenderingParams;
-    using IDWriteFactory2::CreateGlyphRunAnalysis;
 };
 #ifdef __CRT_UUID_DECL
 __CRT_UUID_DECL(IDWriteFactory4, 0x4b0b5bd3, 0x0797, 0x4549, 0x8a,0xc5, 0xfe,0x91,0x5c,0xc5,0x38,0x56)
@@ -13052,13 +12979,6 @@ IDWriteFactory5 : public IDWriteFactory4
         UINT32 data_size,
         IDWriteFontFileStream **stream) = 0;
 
-    using IDWriteFactory::GetSystemFontCollection;
-    using IDWriteFactory::CreateCustomRenderingParams;
-    using IDWriteFactory::CreateGlyphRunAnalysis;
-    using IDWriteFactory1::CreateCustomRenderingParams;
-    using IDWriteFactory2::TranslateColorGlyphRun;
-    using IDWriteFactory2::CreateCustomRenderingParams;
-    using IDWriteFactory2::CreateGlyphRunAnalysis;
     using IDWriteFactory3::CreateFontSetBuilder;
 };
 #ifdef __CRT_UUID_DECL
@@ -13664,20 +13584,12 @@ IDWriteFactory6 : public IDWriteFactory5
         const WCHAR *localename,
         IDWriteTextFormat3 **format) = 0;
 
-    using IDWriteFactory::GetSystemFontCollection;
-    using IDWriteFactory::CreateCustomRenderingParams;
-    using IDWriteFactory::CreateTextFormat;
-    using IDWriteFactory::CreateGlyphRunAnalysis;
-    using IDWriteFactory1::CreateCustomRenderingParams;
-    using IDWriteFactory2::TranslateColorGlyphRun;
-    using IDWriteFactory2::CreateCustomRenderingParams;
-    using IDWriteFactory2::CreateGlyphRunAnalysis;
     using IDWriteFactory3::CreateFontFaceReference;
     using IDWriteFactory3::GetSystemFontSet;
-    using IDWriteFactory3::CreateFontSetBuilder;
-    using IDWriteFactory3::CreateFontCollectionFromFontSet;
     using IDWriteFactory3::GetSystemFontCollection;
+    using IDWriteFactory3::CreateFontCollectionFromFontSet;
     using IDWriteFactory5::CreateFontSetBuilder;
+    using IDWriteFactory::CreateTextFormat;
 };
 #ifdef __CRT_UUID_DECL
 __CRT_UUID_DECL(IDWriteFactory6, 0xf3744d80, 0x21f7, 0x42eb, 0xb3,0x5d, 0x99,0x5b,0xc7,0x2f,0xc2,0x23)
@@ -14329,20 +14241,6 @@ IDWriteFactory7 : public IDWriteFactory6
         DWRITE_FONT_FAMILY_MODEL family_model,
         IDWriteFontCollection3 **collection) = 0;
 
-    using IDWriteFactory::GetSystemFontCollection;
-    using IDWriteFactory::CreateCustomRenderingParams;
-    using IDWriteFactory::CreateTextFormat;
-    using IDWriteFactory::CreateGlyphRunAnalysis;
-    using IDWriteFactory1::CreateCustomRenderingParams;
-    using IDWriteFactory2::TranslateColorGlyphRun;
-    using IDWriteFactory2::CreateCustomRenderingParams;
-    using IDWriteFactory2::CreateGlyphRunAnalysis;
-    using IDWriteFactory3::CreateFontFaceReference;
-    using IDWriteFactory3::GetSystemFontSet;
-    using IDWriteFactory3::CreateFontSetBuilder;
-    using IDWriteFactory3::CreateFontCollectionFromFontSet;
-    using IDWriteFactory3::GetSystemFontCollection;
-    using IDWriteFactory5::CreateFontSetBuilder;
     using IDWriteFactory6::GetSystemFontSet;
     using IDWriteFactory6::GetSystemFontCollection;
 };
@@ -15020,23 +14918,7 @@ IDWriteFactory8 : public IDWriteFactory7
         UINT32 palette_index,
         IDWriteColorGlyphRunEnumerator1 **enumerator) = 0;
 
-    using IDWriteFactory::GetSystemFontCollection;
-    using IDWriteFactory::CreateCustomRenderingParams;
-    using IDWriteFactory::CreateTextFormat;
-    using IDWriteFactory::CreateGlyphRunAnalysis;
-    using IDWriteFactory1::CreateCustomRenderingParams;
-    using IDWriteFactory2::TranslateColorGlyphRun;
-    using IDWriteFactory2::CreateCustomRenderingParams;
-    using IDWriteFactory2::CreateGlyphRunAnalysis;
-    using IDWriteFactory3::CreateFontFaceReference;
-    using IDWriteFactory3::GetSystemFontSet;
-    using IDWriteFactory3::CreateFontSetBuilder;
-    using IDWriteFactory3::CreateFontCollectionFromFontSet;
-    using IDWriteFactory3::GetSystemFontCollection;
     using IDWriteFactory4::TranslateColorGlyphRun;
-    using IDWriteFactory5::CreateFontSetBuilder;
-    using IDWriteFactory6::GetSystemFontSet;
-    using IDWriteFactory6::GetSystemFontCollection;
 };
 #ifdef __CRT_UUID_DECL
 __CRT_UUID_DECL(IDWriteFactory8, 0xee0a7fb5, 0xdef4, 0x4c23, 0xa4,0x54, 0xc9,0xc7,0xdc,0x87,0x83,0x98)
