@@ -439,7 +439,6 @@ struct basic_details
 struct pointer_details
 {
   struct _decl_spec_t ref;
-  bool is_reference;
 };
 
 struct bitfield_details
@@ -571,7 +570,7 @@ struct _var_t {
   unsigned int typestring_offset;
 
   /* fields specific to functions */
-  unsigned int procstring_offset, func_idx, overload;
+  unsigned int procstring_offset, func_idx;
 
   struct location where;
 
@@ -708,19 +707,15 @@ static inline enum type_type type_get_type_detect_alias(const type_t *type)
     return type->type_type;
 }
 
-static inline bool is_function_declaration( const statement_t *stmt )
-{
-    return stmt->type == STMT_DECLARATION && stmt->u.var->declspec.stgclass == STG_NONE &&
-           type_get_type_detect_alias( stmt->u.var->declspec.type ) == TYPE_FUNCTION;
-}
-
 #define STATEMENTS_FOR_EACH_FUNC(stmt, stmts) \
   if (stmts) LIST_FOR_EACH_ENTRY( stmt, stmts, statement_t, entry ) \
-    if (is_function_declaration( stmt ))
+    if (stmt->type == STMT_DECLARATION && stmt->u.var->declspec.stgclass == STG_NONE && \
+        type_get_type_detect_alias(stmt->u.var->declspec.type) == TYPE_FUNCTION)
 
 #define STATEMENTS_FOR_EACH_FUNC_REV(stmt, stmts) \
   if (stmts) LIST_FOR_EACH_ENTRY_REV( stmt, stmts, statement_t, entry ) \
-    if (is_function_declaration( stmt ))
+    if (stmt->type == STMT_DECLARATION && stmt->u.var->declspec.stgclass == STG_NONE && \
+        type_get_type_detect_alias(stmt->u.var->declspec.type) == TYPE_FUNCTION)
 
 static inline int statements_has_func(const statement_list_t *stmts)
 {
