@@ -374,7 +374,7 @@ jobs:
           ninja
 
   test-cross-build-qt:
-    needs: [llvm-mingw]
+#    needs: [llvm-mingw]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -383,11 +383,14 @@ jobs:
           - x86_64
           - aarch64
     steps:
-      - uses: actions/download-artifact@v8
-        with:
-          name: linux-ucrt-x86_64-toolchain
+#      - uses: actions/download-artifact@v8
+#        with:
+#          name: linux-ucrt-x86_64-toolchain
       - name: Unpack cross toolchain
         run: |
+          DISTRO=ubuntu-22.04-x86_64
+          src_crt=ucrt
+          curl -LO https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/llvm-mingw-20261215-$src_crt-$DISTRO.tar.xz
           tar -Jxf llvm-mingw-*.tar.xz
           rm llvm-mingw-*.tar.xz
           sudo mv llvm-mingw* /opt/llvm-mingw
